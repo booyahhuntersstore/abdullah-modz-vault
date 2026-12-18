@@ -1,0 +1,32 @@
+{
+  "payment": {
+    "method": "bKash / Nagad Personal",
+    "number": "01700000000",
+    "telegram": "itzabdullah_82"
+  },
+  "hero": {
+    "title": "ABDULLAH MODZ VAULT",
+    "description": "Live synced files, updates, and tools.",
+    "image": ""
+  },
+  "panels": [
+    {
+      "name": "VIP Aimbot Panel",
+      "price": "500 BDT",
+      "pic": "",
+      "number": "01700000000",
+      "fileUrl": "https://booyahhuntersstore.github.io/abdullah-modz-vault/",
+      "description": "30 Days key support • Instant delivery"
+    }
+  ],
+  "files": [
+    {
+      "name": "DOLPHIN NEXO",
+      "category": "APK",
+      "version": "5.1 / 12 MB",
+      "pic": "",
+      "description": "Sample vault entry — replace with your live MediaFire or VP Link.",
+      "url": "https://booyahhuntersstore.github.io/abdullah-modz-vault/"
+    }
+  ]
+}
