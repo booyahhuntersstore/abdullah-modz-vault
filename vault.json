@@ -1,0 +1,26 @@
+{
+  "updatedAt": 1766090160000,
+  "settings": {
+    "appName": "ABDULLAH MODZ",
+    "logoData": "",
+    "tgUser": "itzabdullah_82",
+    "botUrl": "https://t.me/booyahfreekey_bot",
+    "channelUrl": "https://t.me/BooyahHunters",
+    "extraTgButtons": [],
+    "showPayment": false,
+    "bkash": "",
+    "nagad": ""
+  },
+  "files": [
+    {
+      "id": "f1",
+      "title": "DOLPHIN NEXO",
+      "cat": "APK",
+      "size": "5.1",
+      "desc": "Verified release package.",
+      "url": "https://www.mediafire.com/",
+      "img": "",
+      "featured": true
+    }
+  ]
+}
