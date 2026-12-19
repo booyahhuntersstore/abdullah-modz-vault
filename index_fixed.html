@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ABDULLAH MODZ — Premium Vault</title>
+  <style>
+    :root {
+      --bg: #03070c;
+      --surface: rgba(9, 17, 29, 0.94);
+      --surface2: rgba(15, 27, 46, 0.94);
+      --text: #f5faff;
+      --muted: #a6bbd6;
+      --neon: #00ff88;
+      --cyan: #00e1ff;
+      --purple: #8b5cf6;
+      --gold: #ffd166;
+      --danger: #ff4d73;
+      --border: rgba(0, 255, 136, 0.22);
+      --glow-neon: 0 0 22px rgba(0, 255, 136, 0.34);
+      --glow-cyan: 0 0 22px rgba(0, 225, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 255, 136, 0.16), transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(0, 225, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(139, 92, 246, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Premium Rotating Logo Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(0, 255, 136, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(0, 225, 255, 0.16), transparent 48%),
+        linear-gradient(180deg, #040b12 0%, #020508 100%);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+    #splash-screen.splash-hide {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-ring-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+    .splash-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(0, 255, 136, 0.15) 60deg,
+        #00ff88 155deg,
+        #00e1ff 255deg,
+        transparent 335deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: splashSpin 1.35s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(0, 255, 136, 0.55));
+    }
+    .splash-logo-box {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0d1d2e, #050a12);
+      border: 1.5px solid rgba(0, 255, 136, 0.65);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: splashPulse 1.7s ease-in-out infinite;
+      overflow: hidden;
+    }
+    .splash-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: none;
+    }
+    .splash-logo-fallback {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--neon);
+      letter-spacing: 0.5px;
+    }
+    .splash-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ffffff, var(--neon), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .splash-sub {
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.82;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .splash-bar {
+      width: 184px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .splash-bar > span {
+      display: block;
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon), var(--cyan));
+      animation: splashBar 1.1s ease-in-out infinite;
+    }
+    @keyframes splashSpin { to { transform: rotate(360deg); } }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes splashBar {
+      0% { transform: translateX(-110%); width: 55%; }
+      50% { width: 75%; }
+      100% { transform: translateX(230%); width: 55%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.45), 0 0 22px rgba(0, 255, 136, 0.18); }
+      50% { box-shadow: 0 0 18px rgba(0, 255, 136, 0.85), 0 0 36px rgba(0, 225, 255, 0.35); }
+    }
+
+    @keyframes beaconBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 9, 16, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 255, 136, 0.25);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+    .logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 255, 136, 0.7);
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--neon);
+      font-size: 15px;
+      animation: pulseGlow 2.8s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #ffffff, var(--neon), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--neon);
+      background: rgba(0, 255, 136, 0.14);
+      border: 1px solid rgba(0, 255, 136, 0.5);
+      padding: 6px 11px;
+      border-radius: 999px;
+      animation: pulseGlow 2.6s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 12px var(--neon);
+      animation: beaconBlink 1.4s infinite ease-in-out;
+    }
+
+    main {
+      padding: 14px 16px calc(96px + env(safe-area-inset-bottom, 0px));
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.17), rgba(0, 225, 255, 0.11) 52%, rgba(139, 92, 246, 0.17));
+      border: 1px solid rgba(0, 255, 136, 0.4);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--glow-neon);
+    }
+
+    .hero-banner-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      margin-bottom: 12px;
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.2);
+      background: rgba(5, 12, 22, 0.85);
+    }
+
+    .hero-banner-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .hero h1 { font-size: 21px; margin-bottom: 6px; font-weight: 900; line-height: 1.25; }
+    .hero p { font-size: 13.5px; color: var(--text); opacity: 0.88; line-height: 1.55; margin-bottom: 14px; white-space: pre-line; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-neon { background: linear-gradient(135deg, var(--neon), var(--cyan)); color: #031117; box-shadow: 0 0 16px rgba(0, 255, 136, 0.32); }
+    .btn-tg { background: linear-gradient(135deg, #29b6f6, #0288d1); color: #fff; box-shadow: 0 0 16px rgba(41, 182, 246, 0.28); }
+    .btn-bot { background: linear-gradient(135deg, #9c6bff, #6236ff); color: #fff; box-shadow: 0 0 16px rgba(139, 92, 246, 0.3); }
+    .btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
+    .btn-danger { background: rgba(255, 77, 115, 0.2); color: #ff8aa3; border: 1px solid rgba(255, 77, 115, 0.45); }
+    .btn-sm { width: auto; padding: 8px 13px; font-size: 12px; border-radius: 10px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid rgba(0, 255, 136, 0.24);
+      border-radius: 15px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: inset 0 0 14px rgba(0, 255, 136, 0.06);
+    }
+    .stat-val { font-size: 19px; font-weight: 900; color: var(--neon); text-shadow: 0 0 10px rgba(0, 255, 136, 0.45); }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-bar {
+      width: 100%;
+      padding: 12px 40px 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar::placeholder { color: var(--muted); }
+    .search-bar:focus { border-color: var(--neon); box-shadow: 0 0 12px rgba(0, 255, 136, 0.25); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      border: none;
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: rgba(0, 255, 136, 0.18); color: var(--neon); border-color: rgba(0, 255, 136, 0.6); box-shadow: 0 0 12px rgba(0, 255, 136, 0.25); }
+
+    .file-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid rgba(0, 225, 255, 0.24);
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .file-thumb {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #102038, #091220);
+      border: 1.5px solid rgba(0, 255, 136, 0.5);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--neon);
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.18);
+    }
+
+    .file-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .file-info { flex: 1; min-width: 0; }
+    .file-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(0, 225, 255, 0.18); color: var(--cyan); text-transform: uppercase; border: 1px solid rgba(0, 225, 255, 0.32); }
+    .badge-size { background: rgba(255, 255, 255, 0.11); color: var(--text); border-color: transparent; }
+    .file-title { font-size: 15px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.2px; }
+    .file-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .file-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .section-title { font-size: 14.5px; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; letter-spacing: 0.3px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(16, 29, 50, 0.96), rgba(10, 19, 34, 0.96));
+      border: 1px solid rgba(0, 255, 136, 0.24);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .contact-label { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .lamp { width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); animation: beaconBlink 1.8s infinite ease-in-out; flex-shrink: 0; }
+    .lamp-cyan { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .lamp-purple { background: var(--purple); box-shadow: 0 0 12px var(--purple); }
+    .contact-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface2);
+      border: 1px solid rgba(0, 225, 255, 0.25);
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* Strictly pinned bottom navigation bar */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      z-index: 900;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      background: rgba(4, 8, 15, 0.98);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(0, 255, 136, 0.28);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 2px;
+      min-width: 0;
+    }
+
+    .nav-btn.active { color: var(--neon); text-shadow: 0 0 12px rgba(0, 255, 136, 0.65); }
+    .nav-icon { font-size: 18px; line-height: 1; }
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--neon);
+      color: #031117;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+      z-index: 1000;
+      display: none;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.55);
+    }
+
+    .preview-box { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .preview-box img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--neon); }
+    .preview-box.round img { border-radius: 50%; }
+    .preview-box.banner img { width: 120px; height: 66px; }
+
+    #waterfallCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .app-layer { position: relative; z-index: 1; opacity: 0; transition: opacity 0.35s ease; }
+    .app-layer.app-ready { opacity: 1; }
+
+    .price-badge {
+      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 209, 102, 0.18); color: var(--gold); border: 1px solid rgba(255, 209, 102, 0.45);
+    }
+    .panel-box {
+      margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(0, 255, 136, 0.08); border: 1px dashed rgba(0, 255, 136, 0.4);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Premium Rotating Logo Splash Screen -->
+  <div id="splash-screen" aria-hidden="true">
+    <div class="splash-ring-wrap">
+      <div class="splash-orbit"></div>
+      <div class="splash-logo-box">
+        <img id="splashLogoImg" alt="Splash Logo" />
+        <span id="splashLogoFallback" class="splash-logo-fallback">AM</span>
+      </div>
+    </div>
+    <div class="splash-title" id="splashTitle">ABDULLAH MODZ</div>
+    <div class="splash-sub">VIP Cloud Vault &amp; Bot Hub</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+
+  <canvas id="waterfallCanvas"></canvas>
+  <div class="app-layer" id="appLayer">
+    <div id="toast" class="toast">Saved!</div>
+
+    <header>
+      <div class="brand">
+        <div class="logo-wrap" id="headerLogo">AM</div>
+        <div>
+          <div class="brand-title" id="headerTitle">ABDULLAH MODZ</div>
+          <div class="brand-sub" id="headerSub">VIP Cloud Vault &amp; Bot Hub</div>
+        </div>
+      </div>
+      <div class="status-pill"><span class="dot"></span> VIP LIVE</div>
+    </header>
+
+    <main>
+      <div class="sync-banner">
+        <span id="liveSyncText">Checking online vault...</span>
+        <button class="btn btn-ghost btn-sm" onclick="fetchOnlineVault(true)">Refresh</button>
+      </div>
+
+      <!-- HOME -->
+      <section id="tab-home">
+        <div class="search-wrap">
+          <input id="homeSearchInput" class="search-bar" style="margin-bottom:0;" placeholder="Search by name, tag, config, panel (no need to type APK)..." oninput="syncSearch(this.value)" />
+          <button class="search-clear hidden" id="homeSearchClear" onclick="clearSearch()">✕</button>
+        </div>
+
+        <div id="homeSearchResults" class="hidden" style="margin-bottom:14px;">
+          <div class="section-title">
+            <span id="homeSearchHeading">Search Results</span>
+            <button class="btn btn-ghost btn-sm" onclick="clearSearch()">Clear</button>
+          </div>
+          <div id="homeSearchList"></div>
+        </div>
+
+        <div class="hero">
+          <div id="heroBannerWrap" class="hero-banner-wrap hidden">
+            <img id="heroBannerImg" src="" alt="Hero Thumbnail" />
+          </div>
+          <h1 id="heroTitle">Welcome to <span style="color:var(--neon);">ABDULLAH MODZ</span></h1>
+          <p id="heroDesc">Premium live vault: Admin updates files &amp; buttons in real time while customers get instant access.</p>
+          <div class="quick-grid">
+            <a id="heroBotBtn" href="https://t.me/booyahfreekey_bot" target="_blank" rel="noopener" class="btn btn-bot">🤖 Telegram Bot</a>
+            <a id="heroTgBtn" href="https://t.me/itzabdullah_82" target="_blank" rel="noopener" class="btn btn-tg">✈️ Contact Admin</a>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box"><div class="stat-val" id="statFiles">0</div><div class="stat-lbl">Total Files</div></div>
+          <div class="stat-box"><div class="stat-val" id="statCats">0</div><div class="stat-lbl">Categories</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--cyan);">VIP</div><div class="stat-lbl">Auto Sync</div></div>
+        </div>
+
+        <div class="section-title">
+          <span>Featured Files</span>
+          <button class="btn btn-ghost btn-sm" onclick="switchTab('files')">View All</button>
+        </div>
+        <div id="featuredList"></div>
+      </section>
+
+      <!-- PAID PANELS -->
+      <section id="tab-panels" class="hidden">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="section-title" style="margin:0;">💎 Paid Panels</div>
+            <div style="font-size:12px;color:var(--muted);">Price, copyable payment number, Telegram order &amp; panel file</div>
+          </div>
+          <span class="status-pill" id="panelCountPill">0 Panels</span>
+        </div>
+        <div id="paidPanelsList"></div>
+      </section>
+
+      <!-- FILES -->
+      <section id="tab-files" class="hidden">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-bar" style="margin-bottom:0;" placeholder="Search by name, keyword, config, panel..." oninput="syncSearch(this.value)" />
+          <button class="search-clear hidden" id="filesSearchClear" onclick="clearSearch()">✕</button>
+        </div>
+        <div class="chips" id="categoryChips"></div>
+        <div id="allFilesList"></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="tab-contact" class="hidden">
+        <div class="card">
+          <div class="section-title">Official Connections</div>
+          <div class="contact-item">
+            <div>
+              <div class="contact-label"><span class="lamp"></span> Telegram Admin</div>
+              <div class="contact-sub">Direct support &amp; inquiries</div>
+            </div>
+            <a id="contactTgBtn" href="https://t.me/itzabdullah_82" target="_blank" rel="noopener" class="btn btn-tg btn-sm">Message</a>
+          </div>
+          <div class="contact-item">
+            <div>
+              <div class="contact-label"><span class="lamp lamp-purple"></span> Official Telegram Bot</div>
+              <div class="contact-sub">Automated keys &amp; instant access</div>
+            </div>
+            <a id="contactBotBtn" href="https://t.me/booyahfreekey_bot" target="_blank" rel="noopener" class="btn btn-bot btn-sm">Open Bot</a>
+          </div>
+          <div class="contact-item">
+            <div>
+              <div class="contact-label"><span class="lamp lamp-cyan"></span> Telegram Channel</div>
+              <div class="contact-sub">Latest releases &amp; announcements</div>
+            </div>
+            <a id="contactChannelBtn" href="https://t.me/BooyahHunters" target="_blank" rel="noopener" class="btn btn-neon btn-sm">Join</a>
+          </div>
+          <div id="extraTgButtons"></div>
+        </div>
+
+        <div id="paymentCard" class="card hidden">
+          <div class="section-title">
+            <span>Support / Payment Info</span>
+            <button id="deletePaymentBtn" class="btn btn-danger btn-sm hidden" onclick="deletePaymentInfo()">Delete</button>
+          </div>
+          <div id="bkashRow" class="contact-item hidden">
+            <div>
+              <div class="contact-label" style="color:#ff4da6;">bKash</div>
+              <div class="contact-sub" id="displayBkash"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="copyText(state.settings.bkash, 'bKash copied')">Copy</button>
+          </div>
+          <div id="nagadRow" class="contact-item hidden">
+            <div>
+              <div class="contact-label" style="color:#ff9f43;">Nagad</div>
+              <div class="contact-sub" id="displayNagad"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="copyText(state.settings.nagad, 'Nagad copied')">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="tab-admin" class="hidden">
+        <div id="adminLock" class="card">
+          <div class="section-title">🔒 Admin Only Access</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+            Enter your PIN to edit the Home hero banner/description, add/delete files, upload file pictures, and manage Telegram buttons.
+          </p>
+          <label>Admin PIN (Default: 1234)</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN" />
+          <button class="btn btn-neon" onclick="unlockAdmin()">Unlock Admin Panel</button>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:900;font-size:14px;color:var(--neon);">Admin Unlocked</div>
+              <div style="font-size:11px;color:var(--muted);">Export vault.json after edits to update customers</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="lockAdmin()">Lock</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title">🖼️ Home Hero Thumbnail &amp; Description</div>
+            <label>Hero Heading</label>
+            <input id="sHeroTitle" placeholder="Welcome to ABDULLAH MODZ" />
+            <label>Hero Description (any custom text / notes)</label>
+            <textarea id="sHeroDesc" rows="3" placeholder="Write any description, notice, or update note..."></textarea>
+            <label>Hero Thumbnail (Gallery Upload OR Image URL)</label>
+            <input id="sHeroBannerFile" type="file" accept="image/*" onchange="handleHeroBannerUpload(event)" />
+            <input id="sHeroBannerUrl" placeholder="Or paste banner image URL (https://...)" oninput="updateHeroBannerPreview()" />
+            <div id="heroBannerPreviewWrap" class="preview-box banner hidden">
+              <img id="heroBannerPreview" src="" alt="Hero Preview" />
+              <button class="btn btn-danger btn-sm" onclick="clearHeroBanner()">Remove Banner</button>
+            </div>
+            <button class="btn btn-neon" onclick="saveHeroSection()">Save Hero Thumbnail &amp; Description</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title">☁️ Online Auto-Update</div>
+            <label>Public Vault JSON URL</label>
+            <input id="sSyncUrl" placeholder="https://booyahhuntersstore.github.io/abdullah-modz-vault/vault.json" />
+            <label>Auto-Refresh Interval (seconds)</label>
+            <input id="sPollSec" type="number" min="10" placeholder="30" />
+            <div class="row">
+              <button class="btn btn-neon btn-sm" onclick="saveCloudConfig()">Save &amp; Sync Now</button>
+              <button class="btn btn-ghost btn-sm" onclick="downloadVaultJson()">Download vault.json</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span id="panelFormHeading">💎 Add / Edit Paid Panel</span>
+              <button class="btn btn-ghost btn-sm" onclick="resetPanelForm()">Reset</button>
+            </div>
+            <input type="hidden" id="editPanelId" />
+            <label>Panel Name</label>
+            <input id="pName" placeholder="e.g. VIP Aimbot Panel" />
+            <div class="row" style="flex-wrap:nowrap;">
+              <div style="flex:1;"><label>Price</label><input id="pPrice" placeholder="e.g. 500 BDT / $5" /></div>
+              <div style="flex:1;"><label>Payment Number</label><input id="pNumber" placeholder="e.g. 017XXXXXXXX" /></div>
+            </div>
+            <label>Payment Method (optional)</label>
+            <input id="pMethod" placeholder="e.g. bKash / Nagad Personal" />
+            <label>Panel File Link (or pick file from phone below)</label>
+            <input id="pUrl" placeholder="https://... (MediaFire / VP Link)" />
+            <label>Pick Panel File from Phone (optional local/export ref)</label>
+            <input id="pFilePick" type="file" onchange="handlePanelFilePick(event)" />
+            <div id="pFileNameLabel" style="font-size:11px;color:var(--cyan);margin-bottom:8px;"></div>
+            <label>Panel Picture (Direct from Phone Gallery OR URL)</label>
+            <input id="pImgFile" type="file" accept="image/*" onchange="handlePanelPicUpload(event)" />
+            <input id="pImgUrl" placeholder="Or paste image URL (https://...)" oninput="updatePanelPicPreview()" />
+            <div id="pPicPreviewWrap" class="preview-box hidden">
+              <img id="pPicPreview" src="" alt="Panel Preview" />
+              <button class="btn btn-danger btn-sm" onclick="clearPanelPic()">Remove Pic</button>
+            </div>
+            <label>Features / Validity / Notes</label>
+            <textarea id="pDesc" rows="2" placeholder="30 Days key • Instant support..."></textarea>
+            <button class="btn btn-neon" onclick="savePaidPanel()">Save Paid Panel</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span id="formHeading">➕ Upload / Add File</span>
+              <button class="btn btn-ghost btn-sm" onclick="resetFileForm()">Reset</button>
+            </div>
+            <input type="hidden" id="editFileId" />
+            <label>File Name</label>
+            <input id="fTitle" placeholder="e.g. DOLPHIN NEXO" />
+            <div class="row" style="flex-wrap:nowrap;">
+              <div style="flex:1;">
+                <label>Category</label>
+                <select id="fCat">
+                  <option value="APK">APK</option>
+                  <option value="Config">Config</option>
+                  <option value="Script">Script</option>
+                  <option value="Panel">Panel</option>
+                  <option value="Tool">Tool</option>
+                </select>
+              </div>
+              <div style="flex:1;">
+                <label>Version / Size</label>
+                <input id="fSize" placeholder="e.g. 5.1 / 12 MB" />
+              </div>
+            </div>
+            <label>Short Description</label>
+            <textarea id="fDesc" rows="2" placeholder="Short note about this file..."></textarea>
+            <label>Search Tags / Keywords (optional)</label>
+            <input id="fTags" placeholder="e.g. dolphin, vip, aimbot, smooth" />
+            <label>Download Link</label>
+            <input id="fUrl" placeholder="https://..." />
+            <label>Separate File Picture (Gallery Upload OR Image URL)</label>
+            <input id="fImgFile" type="file" accept="image/*" onchange="handleFilePicUpload(event)" />
+            <input id="fImgUrl" placeholder="Or paste image URL (https://...)" oninput="updatePicPreview()" />
+            <div id="picPreviewWrap" class="preview-box hidden">
+              <img id="picPreview" src="" alt="Preview" />
+              <button class="btn btn-danger btn-sm" onclick="clearFilePic()">Remove Pic</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;">
+              <input id="fFeatured" type="checkbox" style="width:auto;margin:0;" />
+              <span>Pin to Home screen (Featured)</span>
+            </label>
+            <button class="btn btn-neon" onclick="saveFile()">Save File</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title">⚙️ Branding, Header Pic, Splash Logo &amp; Telegram</div>
+            <label>App Name</label>
+            <input id="sAppName" placeholder="ABDULLAH MODZ" />
+            <label>Header Profile Pic (Replaces AM — Gallery Upload)</label>
+            <input id="sLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+            <div id="logoPreviewWrap" class="preview-box hidden">
+              <img id="logoPreview" src="" alt="Header Logo Preview" />
+              <button class="btn btn-danger btn-sm" onclick="clearLogoPic()">Remove Header Pic</button>
+            </div>
+            <label>Entry Splash Rotating Logo Pic (Gallery Upload)</label>
+            <input id="sSplashLogoFile" type="file" accept="image/*" onchange="handleSplashLogoUpload(event)" />
+            <div id="splashPreviewWrap" class="preview-box round hidden">
+              <img id="splashPreview" src="" alt="Splash Logo Preview" />
+              <button class="btn btn-danger btn-sm" onclick="clearSplashLogoPic()">Remove Splash Pic</button>
+            </div>
+            <label>Telegram Admin Username (without @)</label>
+            <input id="sTgUser" placeholder="itzabdullah_82" />
+            <label>Telegram Bot Link (hidden behind button)</label>
+            <input id="sBotUrl" placeholder="https://t.me/booyahfreekey_bot" />
+            <label>Telegram Channel Link (hidden behind button)</label>
+            <input id="sChannelUrl" placeholder="https://t.me/BooyahHunters" />
+
+            <div class="section-title" style="margin-top:8px;">➕ Extra Telegram Button</div>
+            <div class="row" style="flex-wrap:nowrap;">
+              <input id="extraTgLabel" placeholder="Button Name (e.g. VIP Group)" style="margin:0;" />
+              <input id="extraTgUrl" placeholder="https://t.me/..." style="margin:0;" />
+              <button class="btn btn-tg btn-sm" onclick="addExtraTgButton()">Add</button>
+            </div>
+            <div id="adminExtraTgList" style="margin-top:8px;"></div>
+
+            <button class="btn btn-neon" style="margin-top:10px;" onclick="saveSettings()">Save Branding &amp; Telegram</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title">💳 Payment Info (Disabled / Deletable)</div>
+            <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;">
+              <input id="sShowPayment" type="checkbox" style="width:auto;margin:0;" />
+              <span>Show bKash / Nagad section to customers</span>
+            </label>
+            <div class="row" style="flex-wrap:nowrap;">
+              <div style="flex:1;"><label>bKash Number</label><input id="sBkash" placeholder="Optional" /></div>
+              <div style="flex:1;"><label>Nagad Number</label><input id="sNagad" placeholder="Optional" /></div>
+            </div>
+            <div class="row">
+              <button class="btn btn-ghost btn-sm" onclick="savePaymentSettings()">Save Payment</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePaymentInfo()">Delete &amp; Hide Payment</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">🔐 Security &amp; Backup</div>
+            <label>Change Admin PIN</label>
+            <div class="row" style="flex-wrap:nowrap;margin-bottom:10px;">
+              <input id="newPinInput" type="password" inputmode="numeric" placeholder="New 4+ digit PIN" style="margin:0;" />
+              <button class="btn btn-ghost btn-sm" onclick="changePin()" style="white-space:nowrap;">Update PIN</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-ghost btn-sm" onclick="downloadVaultJson()">Export vault.json</button>
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importBackupInput').click()">Import JSON</button>
+              <input id="importBackupInput" type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span>Home</span></button>
+      <button class="nav-btn" data-tab="panels" onclick="switchTab('panels')"><span class="nav-icon">💎</span><span>Panels</span></button>
+      <button class="nav-btn" data-tab="files" onclick="switchTab('files')"><span class="nav-icon">📁</span><span>Files</span></button>
+      <button class="nav-btn" data-tab="contact" onclick="switchTab('contact')"><span class="nav-icon">✈️</span><span>Contact</span></button>
+      <button class="nav-btn" data-tab="admin" onclick="switchTab('admin')"><span class="nav-icon">🛡️</span><span>Admin</span></button>
+    </nav>
+  </div>
+
+  <script>
+    const STORE_KEY = "abdullah_modz_vip_vault_v1";
+    const PIN_KEY = "abdullah_modz_vip_pin_v1";
+    const DEFAULT_CLOUD_URL = "https://booyahhuntersstore.github.io/abdullah-modz-vault/vault.json";
+    const BACKEND_URL = "https://Abdullahmodz.pythonanywhere.com";
+
+    let adminUnlocked = false;
+    let activeCategory = "All";
+    let uploadedPicData = "";
+    let uploadedBannerData = "";
+    let uploadedPanelPicData = "";
+    let pickedPanelFileName = "";
+    let searchQuery = "";
+    let pollTimer = null;
+    function touchLocalUpdate() { state.updatedAt = Math.max(Date.now(), (Number(state.updatedAt) || 0) + 1); }
+
+    const defaultState = {
+      updatedAt: 0,
+      settings: {
+        appName: "ABDULLAH MODZ",
+        heroTitle: "Welcome to ABDULLAH MODZ",
+        heroDesc: "Premium live vault: Admin updates files & buttons in real time while customers get instant access.",
+        heroBanner: "",
+        logoData: "",
+        splashLogoData: "",
+        tgUser: "itzabdullah_82",
+        botUrl: "https://t.me/booyahfreekey_bot",
+        channelUrl: "https://t.me/BooyahHunters",
+        extraTgButtons: [],
+        showPayment: false,
+        bkash: "",
+        nagad: "",
+        syncUrl: DEFAULT_CLOUD_URL,
+        pollSec: 30
+      },
+      panels: [],
+      files: [
+        {
+          id: "f1",
+          title: "DOLPHIN NEXO",
+          cat: "APK",
+          size: "5.1",
+          desc: "Provided -> Abdullah modz",
+          tags: "dolphin, vip, mod",
+          url: "https://www.mediafire.com/",
+          img: "",
+          featured: true
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          updatedAt: parsed.updatedAt || 0,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          panels: Array.isArray(parsed.panels) ? parsed.panels : [],
+          files: Array.isArray(parsed.files) ? parsed.files : defaultState.files
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+      catch { showToast("Storage full! Use smaller images."); }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function switchTab(tab) {
+      ["home", "panels", "files", "contact", "admin"].forEach(id => {
+        const el = document.getElementById("tab-" + id);
+        if (el) el.classList.toggle("hidden", id !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (tab === "admin" && adminUnlocked) fillSettingsForm();
+      if (tab === "panels") renderPaidPanels();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function applyBranding() {
+      const s = state.settings;
+      const cleanTg = (s.tgUser || "itzabdullah_82").replace(/^@/, "");
+      const tgUrl = "https://t.me/" + cleanTg;
+
+      document.title = s.appName + " — VIP Vault";
+      document.getElementById("headerTitle").textContent = s.appName;
+      document.getElementById("splashTitle").textContent = s.appName;
+
+      const initials = s.appName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() || "AM";
+      const logoEl = document.getElementById("headerLogo");
+      const splashImg = document.getElementById("splashLogoImg");
+      const splashFallback = document.getElementById("splashLogoFallback");
+      splashFallback.textContent = initials;
+
+      if (s.logoData) {
+        logoEl.innerHTML = `<img src="${escapeAttr(s.logoData)}" alt="logo" />`;
+      } else {
+        logoEl.textContent = initials;
+      }
+
+      const splashPic = s.splashLogoData || s.logoData || "";
+      if (splashPic) {
+        splashImg.src = splashPic;
+        splashImg.style.display = "block";
+        splashFallback.style.display = "none";
+      } else {
+        splashImg.style.display = "none";
+        splashFallback.style.display = "block";
+      }
+
+      const rawTitle = (s.heroTitle || "Welcome to ABDULLAH MODZ").trim();
+      const appNameEsc = escapeHtml(s.appName || "ABDULLAH MODZ");
+      const lowerTitle = rawTitle.toLowerCase();
+      const lowerApp = (s.appName || "abdullah modz").toLowerCase();
+      if (lowerTitle.includes(lowerApp)) {
+        const idx = lowerTitle.indexOf(lowerApp);
+        const before = escapeHtml(rawTitle.slice(0, idx));
+        const match = escapeHtml(rawTitle.slice(idx, idx + lowerApp.length));
+        const after = escapeHtml(rawTitle.slice(idx + lowerApp.length));
+        document.getElementById("heroTitle").innerHTML = `${before}<span style="color:var(--neon);">${match}</span>${after}`;
+      } else {
+        document.getElementById("heroTitle").innerHTML = `${escapeHtml(rawTitle)} <span style="color:var(--neon);">${appNameEsc}</span>`;
+      }
+      document.getElementById("heroDesc").textContent = s.heroDesc || "";
+
+      const bannerWrap = document.getElementById("heroBannerWrap");
+      const bannerImg = document.getElementById("heroBannerImg");
+      if (s.heroBanner && s.heroBanner.trim()) {
+        bannerImg.src = s.heroBanner.trim();
+        bannerWrap.classList.remove("hidden");
+      } else {
+        bannerImg.src = "";
+        bannerWrap.classList.add("hidden");
+      }
+
+      document.getElementById("heroTgBtn").href = tgUrl;
+      document.getElementById("contactTgBtn").href = tgUrl;
+
+      const botUrl = s.botUrl || tgUrl;
+      document.getElementById("heroBotBtn").href = botUrl;
+      document.getElementById("contactBotBtn").href = botUrl;
+
+      const chUrl = s.channelUrl || tgUrl;
+      document.getElementById("contactChannelBtn").href = chUrl;
+
+      const extras = Array.isArray(s.extraTgButtons) ? s.extraTgButtons : [];
+      document.getElementById("extraTgButtons").innerHTML = extras.map(b => `
+        <div class="contact-item">
+          <div>
+            <div class="contact-label"><span class="lamp"></span> ${escapeHtml(b.label)}</div>
+            <div class="contact-sub">Official Telegram link</div>
+          </div>
+          <a href="${escapeAttr(b.url)}" target="_blank" rel="noopener" class="btn btn-tg btn-sm">Open</a>
+        </div>
+      `).join("");
+
+      const hasBkash = !!(s.bkash && s.bkash.trim());
+      const hasNagad = !!(s.nagad && s.nagad.trim());
+      const showPay = !!s.showPayment && (hasBkash || hasNagad);
+      document.getElementById("paymentCard").classList.toggle("hidden", !showPay);
+      document.getElementById("deletePaymentBtn").classList.toggle("hidden", !adminUnlocked);
+      document.getElementById("bkashRow").classList.toggle("hidden", !hasBkash);
+      document.getElementById("nagadRow").classList.toggle("hidden", !hasNagad);
+      document.getElementById("displayBkash").textContent = s.bkash || "";
+      document.getElementById("displayNagad").textContent = s.nagad || "";
+    }
+
+    function fileCardHTML(f) {
+      const imgHtml = f.img
+        ? `<img src="${escapeAttr(f.img)}" alt="${escapeAttr(f.title)}" />`
+        : `<span>${escapeHtml((f.cat || "F").slice(0, 2).toUpperCase())}</span>`;
+
+      const adminControls = adminUnlocked
+        ? `<div class="row" style="gap:4px;">
+             <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="editFile('${f.id}')">Edit</button>
+             <button class="btn btn-danger btn-sm" style="padding:4px 8px;font-size:11px;" onclick="deleteFile('${f.id}')">Del</button>
+           </div>`
+        : "";
+
+      return `
+        <div class="file-card">
+          <div class="file-thumb">${imgHtml}</div>
+          <div class="file-info">
+            <div class="file-meta">
+              <span class="badge">${escapeHtml(f.cat)}</span>
+              <span class="badge badge-size">${escapeHtml(f.size || "N/A")}</span>
+            </div>
+            <div class="file-title">${escapeHtml(f.title)}</div>
+            <div class="file-desc">${escapeHtml(f.desc || "")}</div>
+          </div>
+          <div class="file-actions">
+            <a href="${escapeAttr(f.url)}" target="_blank" rel="noopener" class="btn btn-neon btn-sm">Get</a>
+            ${adminControls}
+          </div>
+        </div>
+      `;
+    }
+
+    function matchesSearch(f, rawQuery) {
+      const q = (rawQuery || "").trim().toLowerCase();
+      if (!q) return true;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const hay = [f.title || "", f.desc || "", f.tags || "", f.cat || "", f.size || ""].join(" ").toLowerCase();
+      return tokens.every(tok => hay.includes(tok));
+    }
+
+    function syncSearch(val) {
+      searchQuery = val;
+      const hInput = document.getElementById("homeSearchInput");
+      const fInput = document.getElementById("searchInput");
+      if (hInput.value !== val) hInput.value = val;
+      if (fInput.value !== val) fInput.value = val;
+      const hasQ = !!val.trim();
+      document.getElementById("homeSearchClear").classList.toggle("hidden", !hasQ);
+      document.getElementById("filesSearchClear").classList.toggle("hidden", !hasQ);
+      renderSearchResults();
+      renderFiles();
+    }
+
+    function clearSearch() { syncSearch(""); }
+
+    function renderSearchResults() {
+      const wrap = document.getElementById("homeSearchResults");
+      const list = document.getElementById("homeSearchList");
+      const q = searchQuery.trim();
+      if (!q) { wrap.classList.add("hidden"); return; }
+      const matches = (state.files || []).filter(f => matchesSearch(f, q));
+      document.getElementById("homeSearchHeading").textContent = `Search Results (${matches.length})`;
+      list.innerHTML = matches.length
+        ? matches.map(fileCardHTML).join("")
+        : `<div class="card" style="color:var(--muted);font-size:13px;">No matching files for "${escapeHtml(q)}".</div>`;
+      wrap.classList.remove("hidden");
+    }
+
+    function renderAll() {
+      applyBranding();
+      const files = state.files || [];
+      const cats = [...new Set(files.map(f => f.cat).filter(Boolean))];
+      document.getElementById("statFiles").textContent = files.length;
+      document.getElementById("statCats").textContent = cats.length;
+
+      const featured = files.filter(f => f.featured);
+      const showFeatured = featured.length ? featured : files.slice(0, 3);
+      document.getElementById("featuredList").innerHTML = showFeatured.length
+        ? showFeatured.map(fileCardHTML).join("")
+        : `<div class="card" style="color:var(--muted);font-size:13px;">No files available right now.</div>`;
+
+      const allCats = ["All", ...cats];
+      document.getElementById("categoryChips").innerHTML = allCats.map(c =>
+        `<div class="chip ${activeCategory === c ? "active" : ""}" onclick="setCategory('${escapeAttr(c)}')">${escapeHtml(c)}</div>`
+      ).join("");
+      renderSearchResults();
+      renderFiles();
+      renderPaidPanels();
+    }
+
+    function setCategory(cat) { activeCategory = cat; renderAll(); }
+
+    function renderFiles() {
+      const filtered = (state.files || []).filter(f => {
+        const matchCat = activeCategory === "All" || f.cat === activeCategory;
+        return matchCat && matchesSearch(f, searchQuery);
+      });
+      document.getElementById("allFilesList").innerHTML = filtered.length
+        ? filtered.map(fileCardHTML).join("")
+        : `<div class="card" style="color:var(--muted);font-size:13px;">No matching files found.</div>`;
+    }
+
+    function renderPaidPanels() {
+      const panels = Array.isArray(state.panels) ? state.panels : [];
+      const pill = document.getElementById("panelCountPill");
+      if (pill) pill.textContent = `${panels.length} Panels`;
+      const tgUser = (state.settings.tgUser || "itzabdullah_82").replace(/^@/, "");
+      const list = document.getElementById("paidPanelsList");
+      if (!list) return;
+      list.innerHTML = panels.length ? panels.map(p => {
+        const num = p.number || state.settings.bkash || state.settings.nagad || "Ask Admin";
+        const orderMsg = encodeURIComponent(`Assalamu Alaikum, I want to buy ${p.name} (${p.price}) via ${num}`);
+        const adminBtns = adminUnlocked ? `
+          <div class="row" style="gap:4px;">
+            <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px;" onclick="editPaidPanel('${p.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" style="padding:4px 8px;font-size:11px;" onclick="deletePaidPanel('${p.id}')">Del</button>
+          </div>` : "";
+        return `
+          <div class="file-card" style="flex-direction:column;align-items:stretch;">
+            ${p.img ? `<img src="${escapeAttr(p.img)}" alt="${escapeAttr(p.name)}" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;" />` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div class="file-title">${escapeHtml(p.name)}</div>
+              <span class="price-badge">${escapeHtml(p.price)}</span>
+            </div>
+            <div class="file-desc">${escapeHtml(p.desc || "")}</div>
+            ${p.fileLabel ? `<div style="font-size:11px;color:var(--cyan);">File: ${escapeHtml(p.fileLabel)}</div>` : ""}
+            <div class="panel-box">
+              <div><strong style="color:var(--neon);">${escapeHtml(p.method || "Payment")}:</strong> <span>${escapeHtml(num)}</span></div>
+              <button class="btn btn-ghost btn-sm" style="padding:4px 9px;font-size:11px;" onclick="copyText('${escapeAttr(num)}', 'Number copied')">Copy</button>
+            </div>
+            <div class="row" style="align-items:center;">
+              <button type="button" onclick="orderPanelTelegram('${escapeAttr(p.name)}','${escapeAttr(p.price)}','https://t.me/${escapeAttr(tgUser)}?text=${orderMsg}')" class="btn btn-tg btn-sm" style="flex:1;">Order Telegram</button>
+              ${p.url ? `<a href="${escapeAttr(p.url)}" target="_blank" rel="noopener" class="btn btn-neon btn-sm">Panel File</a>` : ""}
+              ${adminBtns}
+            </div>
+          </div>
+        `;
+      }).join("") : `<div class="card" style="color:var(--muted);font-size:13px;">No paid panels added yet.</div>`;
+    }
+
+    async function orderPanelTelegram(name, price, tgUrl) {
+      showToast("Sending order alert...");
+      try {
+        await fetch(`${BACKEND_URL}/api/create-order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ item: `${name} (${price})`, amount: price, chat_id: "7267150215" })
+        });
+      } catch {}
+      window.open(tgUrl, "_blank", "noopener");
+    }
+
+    function unlockAdmin() {
+      const savedPin = localStorage.getItem(PIN_KEY) || "1234";
+      if (document.getElementById("pinInput").value.trim() === savedPin) {
+        adminUnlocked = true;
+        document.getElementById("adminLock").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("pinInput").value = "";
+        fillSettingsForm();
+        renderAll();
+        showToast("Admin unlocked");
+      } else showToast("Wrong PIN!");
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      document.getElementById("adminLock").classList.remove("hidden");
+      document.getElementById("adminPanel").classList.add("hidden");
+      renderAll();
+      showToast("Admin locked");
+    }
+
+    function changePin() {
+      const next = document.getElementById("newPinInput").value.trim();
+      if (next.length < 4) return showToast("PIN must be 4+ digits");
+      localStorage.setItem(PIN_KEY, next);
+      document.getElementById("newPinInput").value = "";
+      showToast("PIN updated!");
+    }
+
+    function compressImage(file, maxW, maxH, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          const ratio = Math.min(maxW / w, maxH / h, 1);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleHeroBannerUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 960, 540, 0.78, dataUrl => {
+        uploadedBannerData = dataUrl;
+        document.getElementById("sHeroBannerUrl").value = "";
+        showHeroBannerPreview(dataUrl);
+      });
+    }
+
+    function updateHeroBannerPreview() {
+      const url = document.getElementById("sHeroBannerUrl").value.trim();
+      if (url) { uploadedBannerData = ""; showHeroBannerPreview(url); }
+      else if (!uploadedBannerData) document.getElementById("heroBannerPreviewWrap").classList.add("hidden");
+    }
+
+    function showHeroBannerPreview(src) {
+      document.getElementById("heroBannerPreview").src = src;
+      document.getElementById("heroBannerPreviewWrap").classList.remove("hidden");
+    }
+
+    function clearHeroBanner() {
+      uploadedBannerData = "";
+      document.getElementById("sHeroBannerFile").value = "";
+      document.getElementById("sHeroBannerUrl").value = "";
+      document.getElementById("heroBannerPreviewWrap").classList.add("hidden");
+      if (adminUnlocked) {
+        state.settings.heroBanner = "";
+        touchLocalUpdate();
+        persist(); applyBranding(); showToast("Hero banner removed!");
+      }
+    }
+
+    function saveHeroSection() {
+      if (!adminUnlocked) return;
+      state.settings.heroTitle = document.getElementById("sHeroTitle").value.trim() || "Welcome to ABDULLAH MODZ";
+      state.settings.heroDesc = document.getElementById("sHeroDesc").value.trim();
+      const bannerVal = uploadedBannerData || document.getElementById("sHeroBannerUrl").value.trim();
+      if (bannerVal || document.getElementById("heroBannerPreviewWrap").classList.contains("hidden")) {
+        state.settings.heroBanner = bannerVal;
+      }
+      touchLocalUpdate();
+      persist(); applyBranding(); showToast("Hero saved! Export vault.json to push online.");
+    }
+
+    function handlePanelPicUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 520, 420, 0.8, dataUrl => {
+        uploadedPanelPicData = dataUrl;
+        document.getElementById("pImgUrl").value = "";
+        document.getElementById("pPicPreview").src = dataUrl;
+        document.getElementById("pPicPreviewWrap").classList.remove("hidden");
+      });
+    }
+
+    function updatePanelPicPreview() {
+      const url = document.getElementById("pImgUrl").value.trim();
+      if (url) {
+        uploadedPanelPicData = "";
+        document.getElementById("pPicPreview").src = url;
+        document.getElementById("pPicPreviewWrap").classList.remove("hidden");
+      } else if (!uploadedPanelPicData) {
+        document.getElementById("pPicPreviewWrap").classList.add("hidden");
+      }
+    }
+
+    function clearPanelPic() {
+      uploadedPanelPicData = "";
+      document.getElementById("pImgFile").value = "";
+      document.getElementById("pImgUrl").value = "";
+      document.getElementById("pPicPreviewWrap").classList.add("hidden");
+    }
+
+    function handlePanelFilePick(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      pickedPanelFileName = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+      document.getElementById("pFileNameLabel").textContent = "Selected file: " + pickedPanelFileName;
+      showToast("File selected from phone");
+    }
+
+    function resetPanelForm() {
+      document.getElementById("panelFormHeading").textContent = "💎 Add / Edit Paid Panel";
+      ["editPanelId", "pName", "pPrice", "pNumber", "pMethod", "pUrl", "pDesc", "pFilePick"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      pickedPanelFileName = "";
+      document.getElementById("pFileNameLabel").textContent = "";
+      clearPanelPic();
+    }
+
+    function savePaidPanel() {
+      if (!adminUnlocked) return;
+      const id = document.getElementById("editPanelId").value || "p_" + Date.now();
+      const name = document.getElementById("pName").value.trim();
+      const price = document.getElementById("pPrice").value.trim();
+      const number = document.getElementById("pNumber").value.trim() || state.settings.bkash || state.settings.nagad || "";
+      const method = document.getElementById("pMethod").value.trim() || "bKash / Nagad";
+      const url = document.getElementById("pUrl").value.trim();
+      const desc = document.getElementById("pDesc").value.trim();
+      const img = uploadedPanelPicData || document.getElementById("pImgUrl").value.trim();
+      if (!name || !price) return showToast("Panel name & price required");
+      const item = { id, name, price, number, method, url, fileLabel: pickedPanelFileName, desc, img };
+      const idx = state.panels.findIndex(p => p.id === id);
+      if (idx >= 0) state.panels[idx] = item; else state.panels.unshift(item);
+      touchLocalUpdate();
+      persist(); resetPanelForm(); renderPaidPanels();
+      showToast("Paid panel saved!");
+    }
+
+    function editPaidPanel(id) {
+      if (!adminUnlocked) return;
+      const p = state.panels.find(x => x.id === id);
+      if (!p) return;
+      switchTab("admin");
+      document.getElementById("panelFormHeading").textContent = "✏️ Edit Paid Panel";
+      document.getElementById("editPanelId").value = p.id;
+      document.getElementById("pName").value = p.name || "";
+      document.getElementById("pPrice").value = p.price || "";
+      document.getElementById("pNumber").value = p.number || "";
+      document.getElementById("pMethod").value = p.method || "";
+      document.getElementById("pUrl").value = p.url || "";
+      document.getElementById("pDesc").value = p.desc || "";
+      pickedPanelFileName = p.fileLabel || "";
+      document.getElementById("pFileNameLabel").textContent = pickedPanelFileName ? "Selected file: " + pickedPanelFileName : "";
+      if (p.img && p.img.startsWith("data:")) {
+        uploadedPanelPicData = p.img;
+        document.getElementById("pImgUrl").value = "";
+        document.getElementById("pPicPreview").src = p.img;
+        document.getElementById("pPicPreviewWrap").classList.remove("hidden");
+      } else {
+        uploadedPanelPicData = "";
+        document.getElementById("pImgUrl").value = p.img || "";
+        if (p.img) {
+          document.getElementById("pPicPreview").src = p.img;
+          document.getElementById("pPicPreviewWrap").classList.remove("hidden");
+        } else {
+          document.getElementById("pPicPreviewWrap").classList.add("hidden");
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deletePaidPanel(id) {
+      if (!adminUnlocked || !confirm("Delete this paid panel?")) return;
+      state.panels = state.panels.filter(p => p.id !== id);
+      touchLocalUpdate();
+      persist(); renderPaidPanels();
+      showToast("Paid panel deleted!");
+    }
+
+    function handleFilePicUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 420, 420, 0.8, dataUrl => { uploadedPicData = dataUrl; document.getElementById("fImgUrl").value = ""; showPicPreview(dataUrl); });
+    }
+
+    function refreshBrandingPreviews() {
+      const lw = document.getElementById("logoPreviewWrap");
+      const li = document.getElementById("logoPreview");
+      if (state.settings.logoData) {
+        li.src = state.settings.logoData;
+        lw?.classList.remove("hidden");
+      } else {
+        lw?.classList.add("hidden");
+      }
+
+      const sw = document.getElementById("splashPreviewWrap");
+      const si = document.getElementById("splashPreview");
+      if (state.settings.splashLogoData) {
+        si.src = state.settings.splashLogoData;
+        sw?.classList.remove("hidden");
+      } else {
+        sw?.classList.add("hidden");
+      }
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 260, 260, 0.84, dataUrl => {
+        state.settings.logoData = dataUrl;
+        touchLocalUpdate();
+        persist(); applyBranding(); refreshBrandingPreviews();
+        showToast("Header profile pic updated!");
+      });
+    }
+
+    function clearLogoPic() {
+      if (!adminUnlocked) return;
+      state.settings.logoData = "";
+      const inp = document.getElementById("sLogoFile");
+      if (inp) inp.value = "";
+      touchLocalUpdate();
+      persist(); applyBranding(); refreshBrandingPreviews();
+      showToast("Header pic removed!");
+    }
+
+    function handleSplashLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 360, 360, 0.85, dataUrl => {
+        state.settings.splashLogoData = dataUrl;
+        touchLocalUpdate();
+        persist(); applyBranding(); refreshBrandingPreviews();
+        showToast("Splash rotating logo updated!");
+      });
+    }
+
+    function clearSplashLogoPic() {
+      if (!adminUnlocked) return;
+      state.settings.splashLogoData = "";
+      const inp = document.getElementById("sSplashLogoFile");
+      if (inp) inp.value = "";
+      touchLocalUpdate();
+      persist(); applyBranding(); refreshBrandingPreviews();
+      showToast("Splash logo removed!");
+    }
+
+    function updatePicPreview() {
+      const url = document.getElementById("fImgUrl").value.trim();
+      if (url) { uploadedPicData = ""; showPicPreview(url); }
+      else if (!uploadedPicData) document.getElementById("picPreviewWrap").classList.add("hidden");
+    }
+
+    function showPicPreview(src) { document.getElementById("picPreview").src = src; document.getElementById("picPreviewWrap").classList.remove("hidden"); }
+    function clearFilePic() { uploadedPicData = ""; ["fImgFile", "fImgUrl"].forEach(id => document.getElementById(id).value = ""); document.getElementById("picPreviewWrap").classList.add("hidden"); }
+
+    function saveFile() {
+      if (!adminUnlocked) return;
+      const id = document.getElementById("editFileId").value || "f_" + Date.now();
+      const title = document.getElementById("fTitle").value.trim();
+      const cat = document.getElementById("fCat").value;
+      const size = document.getElementById("fSize").value.trim() || "N/A";
+      const desc = document.getElementById("fDesc").value.trim();
+      const tags = document.getElementById("fTags").value.trim();
+      const url = document.getElementById("fUrl").value.trim();
+      const img = uploadedPicData || document.getElementById("fImgUrl").value.trim();
+      const featured = document.getElementById("fFeatured").checked;
+      if (!title || !url) return showToast("Name & Download Link required");
+      const item = { id, title, cat, size, desc, tags, url, img, featured };
+      const idx = state.files.findIndex(f => f.id === id);
+      if (idx >= 0) state.files[idx] = item; else state.files.unshift(item);
+      touchLocalUpdate();
+      persist(); resetFileForm(); renderAll();
+      showToast("Saved! Export vault.json to push online.");
+    }
+
+    function editFile(id) {
+      if (!adminUnlocked) return;
+      const f = state.files.find(x => x.id === id);
+      if (!f) return;
+      switchTab("admin");
+      document.getElementById("formHeading").textContent = "✏️ Edit File";
+      document.getElementById("editFileId").value = f.id;
+      document.getElementById("fTitle").value = f.title || "";
+      document.getElementById("fCat").value = f.cat || "APK";
+      document.getElementById("fSize").value = f.size || "";
+      document.getElementById("fDesc").value = f.desc || "";
+      document.getElementById("fTags").value = f.tags || "";
+      document.getElementById("fUrl").value = f.url || "";
+      document.getElementById("fFeatured").checked = !!f.featured;
+      if (f.img && f.img.startsWith("data:")) { uploadedPicData = f.img; document.getElementById("fImgUrl").value = ""; showPicPreview(f.img); }
+      else { uploadedPicData = ""; document.getElementById("fImgUrl").value = f.img || ""; if (f.img) showPicPreview(f.img); else document.getElementById("picPreviewWrap").classList.add("hidden"); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteFile(id) {
+      if (!adminUnlocked || !confirm("Delete this file?")) return;
+      state.files = state.files.filter(f => f.id !== id);
+      touchLocalUpdate();
+      persist(); renderAll();
+      showToast("Deleted! Export vault.json to push online.");
+    }
+
+    function resetFileForm() {
+      document.getElementById("formHeading").textContent = "➕ Upload / Add File";
+      ["editFileId", "fTitle", "fSize", "fDesc", "fTags", "fUrl"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fFeatured").checked = false;
+      clearFilePic();
+    }
+
+    function addExtraTgButton() {
+      if (!adminUnlocked) return;
+      const label = document.getElementById("extraTgLabel").value.trim();
+      const url = document.getElementById("extraTgUrl").value.trim();
+      if (!label || !url) return showToast("Button name & URL required");
+      if (!Array.isArray(state.settings.extraTgButtons)) state.settings.extraTgButtons = [];
+      state.settings.extraTgButtons.push({ id: "tg_" + Date.now(), label, url });
+      document.getElementById("extraTgLabel").value = "";
+      document.getElementById("extraTgUrl").value = "";
+      touchLocalUpdate();
+      persist(); renderAdminExtraTg(); applyBranding();
+      showToast("Telegram button added!");
+    }
+
+    function removeExtraTgButton(id) {
+      if (!adminUnlocked) return;
+      state.settings.extraTgButtons = (state.settings.extraTgButtons || []).filter(b => b.id !== id);
+      touchLocalUpdate();
+      persist(); renderAdminExtraTg(); applyBranding();
+      showToast("Button removed");
+    }
+
+    function renderAdminExtraTg() {
+      const list = state.settings.extraTgButtons || [];
+      document.getElementById("adminExtraTgList").innerHTML = list.map(b => `
+        <div class="contact-item" style="padding:8px 10px;">
+          <div style="font-size:12px;font-weight:700;">${escapeHtml(b.label)}</div>
+          <button class="btn btn-danger btn-sm" onclick="removeExtraTgButton('${b.id}')">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function fillSettingsForm() {
+      const s = state.settings;
+      document.getElementById("sHeroTitle").value = s.heroTitle || "Welcome to ABDULLAH MODZ";
+      document.getElementById("sHeroDesc").value = s.heroDesc || "";
+      if (s.heroBanner && s.heroBanner.startsWith("data:")) {
+        uploadedBannerData = s.heroBanner;
+        document.getElementById("sHeroBannerUrl").value = "";
+        showHeroBannerPreview(s.heroBanner);
+      } else {
+        uploadedBannerData = "";
+        document.getElementById("sHeroBannerUrl").value = s.heroBanner || "";
+        if (s.heroBanner) showHeroBannerPreview(s.heroBanner);
+        else document.getElementById("heroBannerPreviewWrap").classList.add("hidden");
+      }
+
+      document.getElementById("sAppName").value = s.appName || "";
+      document.getElementById("sTgUser").value = s.tgUser || "";
+      document.getElementById("sBotUrl").value = s.botUrl || "";
+      document.getElementById("sChannelUrl").value = s.channelUrl || "";
+      document.getElementById("sShowPayment").checked = !!s.showPayment;
+      document.getElementById("sBkash").value = s.bkash || "";
+      document.getElementById("sNagad").value = s.nagad || "";
+      document.getElementById("sSyncUrl").value = s.syncUrl || "";
+      document.getElementById("sPollSec").value = s.pollSec || 30;
+      refreshBrandingPreviews();
+      renderAdminExtraTg();
+    }
+
+    function saveSettings() {
+      if (!adminUnlocked) return;
+      state.settings.appName = document.getElementById("sAppName").value.trim() || "ABDULLAH MODZ";
+      state.settings.tgUser = document.getElementById("sTgUser").value.trim().replace(/^@/, "") || "itzabdullah_82";
+      state.settings.botUrl = document.getElementById("sBotUrl").value.trim();
+      state.settings.channelUrl = document.getElementById("sChannelUrl").value.trim();
+      touchLocalUpdate();
+      persist(); applyBranding(); showToast("Branding saved!");
+    }
+
+    function savePaymentSettings() {
+      if (!adminUnlocked) return;
+      state.settings.showPayment = document.getElementById("sShowPayment").checked;
+      state.settings.bkash = document.getElementById("sBkash").value.trim();
+      state.settings.nagad = document.getElementById("sNagad").value.trim();
+      touchLocalUpdate();
+      persist(); applyBranding(); showToast("Payment settings saved!");
+    }
+
+    function deletePaymentInfo() {
+      if (!adminUnlocked) return;
+      state.settings.showPayment = false;
+      state.settings.bkash = "";
+      state.settings.nagad = "";
+      document.getElementById("sShowPayment").checked = false;
+      document.getElementById("sBkash").value = "";
+      document.getElementById("sNagad").value = "";
+      touchLocalUpdate();
+      persist(); applyBranding(); showToast("Payment info deleted!");
+    }
+
+    function saveCloudConfig() {
+      if (!adminUnlocked) return;
+      state.settings.syncUrl = document.getElementById("sSyncUrl").value.trim() || DEFAULT_CLOUD_URL;
+      const poll = parseInt(document.getElementById("sPollSec").value, 10);
+      state.settings.pollSec = Number.isFinite(poll) && poll >= 10 ? poll : 30;
+      persist(); startPolling(); fetchOnlineVault(true);
+    }
+
+    function downloadVaultJson() {
+      const payload = {
+        updatedAt: state.updatedAt || Date.now(),
+        settings: {
+          appName: state.settings.appName,
+          heroTitle: state.settings.heroTitle,
+          heroDesc: state.settings.heroDesc,
+          heroBanner: state.settings.heroBanner || "",
+          logoData: state.settings.logoData,
+          splashLogoData: state.settings.splashLogoData || "",
+          tgUser: state.settings.tgUser,
+          botUrl: state.settings.botUrl,
+          channelUrl: state.settings.channelUrl,
+          extraTgButtons: state.settings.extraTgButtons || [],
+          showPayment: !!state.settings.showPayment,
+          bkash: state.settings.bkash || "",
+          nagad: state.settings.nagad || ""
+        },
+        panels: state.panels || [],
+        files: state.files || []
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "vault.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("vault.json downloaded!");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const keepUrl = state.settings.syncUrl, keepPoll = state.settings.pollSec;
+          if (parsed.files) {
+            state = {
+              updatedAt: parsed.updatedAt || Date.now(),
+              settings: { ...defaultState.settings, ...(parsed.settings || {}), syncUrl: keepUrl, pollSec: keepPoll },
+              panels: Array.isArray(parsed.panels) ? parsed.panels : [],
+              files: parsed.files
+            };
+          } else if (Array.isArray(parsed)) {
+            state.files = parsed;
+            touchLocalUpdate();
+          } else throw new Error("Invalid");
+          persist(); fillSettingsForm(); renderAll(); showToast("Imported!");
+        } catch { showToast("Invalid JSON file"); }
+      };
+      reader.readAsText(file);
+    }
+
+    async function fetchOnlineVault(manual = false) {
+      const url = (state.settings.syncUrl || DEFAULT_CLOUD_URL || "").trim();
+      const statusEl = document.getElementById("liveSyncText");
+      if (!url) { statusEl.textContent = "Offline mode"; return; }
+      const sep = url.includes("?") ? "&" : "?";
+      try {
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const remoteFiles = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : null);
+        if (!remoteFiles) throw new Error("Invalid JSON");
+        const remoteUpdated = Number(data.updatedAt) || 0;
+        const localUpdated = Number(state.updatedAt) || 0;
+        if (!manual && localUpdated > remoteUpdated) {
+          statusEl.textContent = "Local edits saved (export vault.json to sync)";
+          return;
+        }
+        if (manual && localUpdated > remoteUpdated && !confirm("Your phone has newer edits than online vault.json. Overwrite local edits with online vault.json?")) {
+          statusEl.textContent = "Kept local edits (pending export)";
+          return;
+        }
+        const keepUrl = state.settings.syncUrl, keepPoll = state.settings.pollSec;
+        const remoteSettings = data.settings || {};
+        state.files = remoteFiles;
+        if (Array.isArray(data.panels)) state.panels = data.panels;
+        state.settings = {
+          ...state.settings,
+          ...remoteSettings,
+          logoData: remoteSettings.logoData || state.settings.logoData || "",
+          splashLogoData: remoteSettings.splashLogoData || state.settings.splashLogoData || "",
+          heroBanner: remoteSettings.heroBanner || state.settings.heroBanner || "",
+          syncUrl: keepUrl,
+          pollSec: keepPoll
+        };
+        state.updatedAt = remoteUpdated || Date.now();
+        persist(); renderAll();
+        statusEl.textContent = "Live synced • " + new Date().toLocaleTimeString();
+        if (manual) showToast("Synced with online vault!");
+      } catch (err) {
+        statusEl.textContent = "Local saved (offline/sync failed)";
+        if (manual) showToast("Sync failed: " + err.message);
+      }
+    }
+
+    function startPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      const sec = Math.max(10, Number(state.settings.pollSec) || 30);
+      pollTimer = setInterval(() => fetchOnlineVault(false), sec * 1000);
+    }
+
+    function copyText(txt, okMsg) {
+      if (!txt) return showToast("Not set yet");
+      navigator.clipboard?.writeText(txt).then(() => showToast(okMsg));
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+    function escapeAttr(s) { return String(s).replace(/"/g, "&quot;"); }
+
+    (function initWaterfall() {
+      const canvas = document.getElementById("waterfallCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, drops = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(120, Math.floor(w / 9));
+        drops = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 18 + Math.random() * 48,
+          speed: 4.5 + Math.random() * 8.5,
+          alpha: 0.08 + Math.random() * 0.24,
+          hue: Math.random() > 0.45 ? "0, 225, 255" : "0, 255, 136"
+        }));
+      }
+      window.addEventListener("resize", resize);
+      resize();
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of drops) {
+          const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
+          grad.addColorStop(0, `rgba(${d.hue}, 0)`);
+          grad.addColorStop(1, `rgba(${d.hue}, ${d.alpha})`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x, d.y + d.len);
+          ctx.stroke();
+          d.y += d.speed;
+          if (d.y > h + d.len) { d.y = -d.len; d.x = Math.random() * w; }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    renderAll();
+    fetchOnlineVault(false);
+    startPolling();
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("splash-screen")?.classList.add("splash-hide");
+        document.getElementById("appLayer")?.classList.add("app-ready");
+      }, 1450);
+    });
+  </script>
+</body>
+</html>
